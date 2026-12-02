@@ -42,6 +42,9 @@ export function MapaUbicacionOficio({ lat, lng, precision, nombre, alElegirPunto
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19,
+      // La política de uso de OpenStreetMap exige saber desde qué sitio se piden las teselas;
+      // sin Referer algunos navegadores reciben "Access blocked" (403).
+      referrerPolicy: "strict-origin-when-cross-origin",
     }).addTo(instancia);
 
     instancia.on("click", (e: L.LeafletMouseEvent) => {
