@@ -29,6 +29,9 @@ export function crearApp(db: Db) {
           "img-src": ["'self'", "data:", "blob:", "https://tile.openstreetmap.org"],
         },
       },
+      // helmet trae "no-referrer" por defecto, y OpenStreetMap bloquea (403) las teselas pedidas sin Referer.
+      // Con esta política solo se envía el dominio a otros sitios, nunca la ruta completa.
+      referrerPolicy: { policy: "strict-origin-when-cross-origin" },
     }),
   );
   app.use(cors({ origin: config.corsOrigin }));
